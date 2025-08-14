@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTERNATIONAL ANTALYA TOURISM FAIR TOURISM START UP ZONE & DEMODAY</title>
+    <style>
+        :root {
+            --primary-border-color: #ccc;
+            --primary-text-color: #333;
+            --secondary-text-color: #666;
+            --required-color: #d9534f;
+            --add-btn-color: #28a745;
+            --remove-btn-color: #dc3545;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: var(--primary-text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background-color: #fff;
+            padding: 30px 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        header {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        .header-right { display: flex; align-items: center; gap: 15px; }
+        .menu-icon { width: 30px; height: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+        .menu-icon span { display: block; width: 100%; height: 4px; background-color: #555; border-radius: 2px; }
+        main { padding-left: 0; }
+        
+        h1 { font-size: 24px; font-weight: normal; margin-top: 0; margin-bottom: 20px; text-align: center; }
+        h2, h3 { font-size: 18px; font-weight: bold; margin-top: 30px; margin-bottom: 15px; }
+        p, ul { font-size: 15px; line-height: 1.6; color: var(--secondary-text-color); }
+        ul { padding-left: 20px; }
+        .form-section-title { font-size: 18px; font-weight: bold; text-transform: uppercase; color: #555; margin-top: 40px; margin-bottom: 20px; padding-bottom: 5px; border-bottom: 1px solid #eee; }
+        .form-group { margin-bottom: 25px; }
+        label { display: block; font-weight: bold; margin-bottom: 8px; font-size: 15px; }
+        label .required { color: var(--required-color); margin-left: 2px; }
+        label .instruction { display: block; font-weight: normal; font-size: 13px; color: var(--secondary-text-color); margin-top: 4px; }
+        .form-control, select, textarea { width: 100%; padding: 10px; border: 1px solid var(--primary-border-color); border-radius: 4px; font-size: 15px; box-sizing: border-box; }
+        
+        input[type="date"] { position: relative; }
+        input[type="date"]:in-range::-webkit-datetime-edit-year-field,
+        input[type="date"]:in-range::-webkit-datetime-edit-month-field,
+        input[type="date"]:in-range::-webkit-datetime-edit-day-field,
+        input[type="date"]:in-range::-webkit-datetime-edit-text { color: transparent !important; }
+        input[type="date"]::before { content: 'DD.MM.YYYY'; width: 100%; color: #888; }
+        input[type="date"]:valid::before { display: none; }
+
+        textarea { min-height: 100px; resize: vertical; }
+        .checkbox-group { display: flex; flex-direction: column; gap: 10px; }
+        .checkbox-item { display: flex; align-items: center; }
+        .checkbox-item input[type="checkbox"] { margin-right: 10px; width: auto; }
+        .checkbox-item label { font-weight: normal; margin-bottom: 0; }
+        .checkbox-item a { color: #007bff; text-decoration: none; }
+        .checkbox-item a:hover { text-decoration: underline; }
+
+        .kvkk-checkbox-item { position: relative; padding-left: 35px; margin-bottom: 20px; min-height: 25px; display: flex; align-items: center; }
+        .kvkk-checkbox-item label { cursor: pointer; font-weight: normal !important; }
+        .kvkk-checkbox-item input[type="checkbox"] { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; }
+        .kvkk-checkbox-item label::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); height: 22px; width: 22px; background-color: #fff; border: 2px solid #007bff; border-radius: 50%; box-sizing: border-box; }
+        .kvkk-checkbox-item label::after { content: ''; position: absolute; display: none; left: 5px; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; border-radius: 50%; background: #007bff; }
+        .kvkk-checkbox-item input[type="checkbox"]:checked + label::after { display: block; }
+        
+        .upload-btn-wrapper { position: relative; overflow: hidden; display: inline-block; }
+        .btn-upload { border: 1px solid var(--primary-border-color); color: var(--primary-text-color); background-color: #f0f0f0; padding: 8px 20px; border-radius: 4px; font-size: 14px; font-weight: normal; cursor: pointer; }
+        .btn-upload:before { content: '⬆️'; margin-right: 8px; }
+        .upload-btn-wrapper input[type=file] { font-size: 100px; position: absolute; left: 0; top: 0; opacity: 0; cursor: pointer; }
+        .submit-button { display: block; width: auto; margin: 40px auto 20px auto; padding: 12px 30px; font-size: 16px; font-weight: bold; color: var(--secondary-text-color); background-color: #f7f7f7; border: 1px solid #ddd; border-radius: 4px; cursor: pointer; }
+        .submit-button:hover { background-color: #e9e9e9; }
+        footer { text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid #eee; font-size: 13px; color: var(--secondary-text-color); }
+        .form-logos { display: flex; justify-content: center; align-items: center; gap: 60px; margin-bottom: 25px; padding: 10px 0; flex-wrap: wrap; }
+        .form-logo-item { width: auto; height: auto; }
+        .form-logos .form-logo-item:nth-child(1) { height: 70px; }
+        .form-logos .form-logo-item:nth-child(2) { height: 125px; }
+        .form-logos .form-logo-item:nth-child(3) { height: 60px; }
+        .participant-block { border: 1px dashed #ddd; padding: 20px; margin-top: 20px; border-radius: 5px; position: relative; }
+        .add-participant-button, .remove-participant-btn { padding: 8px 15px; border: none; border-radius: 4px; color: white; cursor: pointer; font-size: 14px; }
+        .add-participant-button { padding: 10px 25px; border: none; border-radius: 4px; color: white; cursor: pointer; font-size: 15px; background-color: var(--add-btn-color); display: block; width: auto; margin: 20px auto 30px auto; }
+        .add-participant-button:hover { background-color: #218838; }
+        .remove-participant-btn { background-color: var(--remove-btn-color); position: absolute; top: 15px; right: 15px; }
+        .remove-participant-btn:hover { background-color: #c82333; }
+        .form-note { text-align: center; font-size: 13px; font-style: italic; color: var(--secondary-text-color); margin-bottom: -15px; }
+        .form-note .note-asterisk { color: var(--required-color); font-weight: bold; font-style: normal; margin-right: 4px; }
+        
+        @media (max-width: 768px) {
+            body { padding: 10px 5px; }
+            .container { padding: 20px 15px; box-shadow: none; }
+            h1 { font-size: 20px; line-height: 1.4; }
+            p, ul, label { font-size: 14px; }
+            .form-logos { flex-direction: column; gap: 30px; }
+            .form-logos .form-logo-item { height: auto; }
+            .form-logos .form-logo-item:nth-child(1) { max-width: 200px; }
+            .form-logos .form-logo-item:nth-child(2) { max-width: 150px; }
+            .form-logos .form-logo-item:nth-child(3) { max-width: 200px; }
+            .add-participant-button, .submit-button { width: 100%; box-sizing: border-box; }
+            .participant-block { padding: 15px; }
+            .remove-participant-btn { font-size: 12px; padding: 6px 10px; top: 10px; right: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="header-right">
+            <div class="menu-icon"><span></span><span></span><span></span></div>
+        </div>
+    </header>
+
+    <main>
+        <form action="" method="POST" enctype="multipart/form-data">
+        
+            <div class="form-logos">
+                <img src="atf.png" alt="Antalya Tourism Fair Logo" class="form-logo-item">
+                <img src="aosb.png" alt="Antalya OIZ Technopark Logo" class="form-logo-item">
+                <img src="itu.png" alt="ITU Ari Teknokent Logo" class="form-logo-item">
+            </div>
+
+            <h1>INTERNATIONAL ANTALYA TOURISM FAIR<br>TOURISM START UP ZONE & DEMODAY</h1>
+            
+            <h3></h3>
+            <p>The Future of Tourism is Being Written at Tourism Start-up Zone & Demoday!</p>
+            <p>Organized for the first time this year as part of the International Antalya Tourism Fair (ATF), the Tourism Start-up Zone & Demoday brings together start-ups that shape the industry with a global vision. Pioneered by Antalya OSB Teknopark and enriched by the entrepreneurial and innovation expertise of İTÜ ARI Teknokent, the event aims to make a lasting impact on the tourism sector.
+
+Start-ups at the MVP stage and beyond will take the lead in the digital transformation of tourism.</p>
+            <p>To be at ATF for three days with investors, well-established industry representatives, and potential customers and to present your projects and products  please fill out the application form.</p>
+
+            <br><br>
+
+            <!-- PRIVACY SECTION START -->
+            <div class="form-group">
+                <p style="font-size: 13px; font-style: italic; margin-bottom: 25px;">When you submit this form, details such as your name and email address will not be automatically collected unless you provide them yourself.</p>
+
+                <p style="font-weight: bold;"><span style="color: var(--required-color);">*</span> Required</p>
+                <h3 style="margin-top: 0; margin-bottom: 15px;">Personal Data Protection Law</h3>
+                <p style="margin-top: 0;">Please read the following texts before submitting your application.</p>
+
+                <div class="kvkk-items-container" style="margin-top: 20px;">
+                    <!-- Item 1 -->
+                    <div style="margin-bottom: 25px;">
+                        <p style="margin-bottom: 5px;">1. Antalya OIZ Technopark Information Text Regarding the Processing of Personal Data: (<a href="https://www.antalyaosbteknopark.com/tr/kvkk" target="_blank">https://www.antalyaosbteknopark.com/tr/kvkk</a>) </p>
+                        <span class="required" style="display: block; margin-bottom: 10px;">*</span>
+                        <div class="checkbox-item kvkk-checkbox-item">
+                            <input type="checkbox" id="kvkk_read" name="kvkk_read" required>
+                            <label for="kvkk_read">I have read</label>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div style="margin-bottom: 25px;">
+                        <p style="margin-bottom: 5px;">2. I give my consent for the information I have submitted to your company within the scope of the International Antalya Tourism Fair - Tourism Start Up Zone & Demoday to be shared, when necessary, with organizational stakeholders, the Application Evaluation Committee, and investors, in line with the objectives of the program.</p>
+                        <span class="required" style="display: block; margin-bottom: 10px;">*</span>
+                        <div class="checkbox-item kvkk-checkbox-item">
+                            <input type="checkbox" id="kvkk_share" name="kvkk_share" required>
+                            <label for="kvkk_share">I have read and give my consent</label>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div style="margin-bottom: 25px;">
+                        <p style="margin-bottom: 5px;">3. As part of the application process, I consent to be contacted by Antalya OSB Teknopark via phone, SMS, and email for the purposes of providing information regarding my application, completing missing information, the evaluation process, and announcing the results.
+</p>
+                        <span class="required" style="display: block; margin-bottom: 10px;">*</span>
+                        <div class="checkbox-item kvkk-checkbox-item">
+                            <input type="checkbox" id="kvkk_contact" name="kvkk_contact" required>
+                            <label for="kvkk_contact">I have read and give my consent</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- PRIVACY SECTION END -->
+            <br>
+            
+            <div class="form-group">
+                <label for="email">1. E-mail <span class="required">*</span></label>
+                <input type="email" id="email" name="email" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="company_name">2. Full name of the Start-Up <span class="required">*</span><span class="instruction">Please provide the full company name as used in official records.</span></label>
+                <input type="text" id="company_name" name="company_name" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="short_name">3. Short name of the Start-Up <span class="required">*</span></label>
+                <input type="text" id="short_name" name="short_name" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="foundation_date">4. Foundation date <span class="required">*</span></label>
+                <input type="date" id="foundation_date" name="foundation_date" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label>5. Are you currently located in a technopark? <span class="required">*</span></label>
+                <div>
+                    <label><input type="radio" name="teknopark_var_mi" value="Yes" required> Yes</label><br>
+                    <label><input type="radio" name="teknopark_var_mi" value="No" required> No</label>
+                </div>
+            </div>
+
+            <div class="form-group" id="teknopark_div" style="display:none;">
+                <label for="teknopark">Currently located Technopark <span class="required">*</span></label>
+                <select id="teknopark" name="teknopark" class="form-control">
+                    <option value="">Select</option>
+                    <option value="Abdullah Gül Üniversitesi Teknoloji Geliştirme Bölgesi">Abdullah Gül University Technology Development Zone</option>
+                    <option value="Adıyaman Üniversitesi Teknoloji Geliştirme Bölgesi">Adıyaman University Technology Development Zone</option>
+                    <option value="Adnan Menderes Üniversitesi Teknoloji Geliştirme Bölgesi">Adnan Menderes University Technology Development Zone</option>
+                    <option value="Afyon Uşak Zafer Teknoloji Geliştirme Bölgesi">Afyon Uşak Zafer Technology Development Zone</option>
+                    <option value="Aksaray Üniversitesi Teknoloji Geliştirme Bölgesi">Aksaray University Technology Development Zone</option>
+                    <option value="Altınbaş Üniversitesi Teknoloji Geliştirme Bölgesi">Altınbaş University Technology Development Zone</option>
+                    <option value="Ankara Bilim Üniversitesi Teknoloji Geliştirme Bölgesi">Ankara Science University Technology Development Zone</option>
+                    <option value="Ankara Teknoloji Geliştirme Bölgesi">Ankara Technology Development Zone</option>
+                    <option value="Ankara Teknopark Teknoloji Geliştirme Bölgesi">Ankara Teknopark Technology Development Zone</option>
+                    <option value="Ankara Üniversitesi Teknoloji Geliştirme Bölgesi">Ankara University Technology Development Zone</option>
+                    <option value="Ankara Yıldırım Beyazıt Üniversitesi Teknoloji Geliştirme Bölgesi">Ankara Yıldırım Beyazıt University Technology Development Zone</option>
+                    <option value="Antalya Organize Sanayi Bölgesi Teknoloji Geliştirme Bölgesi">Antalya Organized Industrial Zone Technology Development Zone</option>
+                    <option value="ASBÜ Sosyal İnovasyon ve Girişimcilik Teknoloji Geliştirme Bölgesi">ASBU Social Innovation and Entrepreneurship Technology Development Zone</option>
+                    <option value="ASO Teknopark Teknoloji Geliştirme Bölgesi">ASO Technopark Technology Development Zone</option>
+                    <option value="Balıkesir Üniversitesi Teknoloji Geliştirme Bölgesi">Balıkesir University Technology Development Zone</option>
+                    <option value="Bandırma Onyedi Eylül Üniversitesi Teknoloji Geliştirme Bölgesi">Bandırma Onyedi Eylül University Technology Development Zone</option>
+                    <option value="Batı Akdeniz Teknokenti Teknoloji Geliştirme Bölgesi">West Mediterranean Technopolis Technology Development Zone</option>
+                    <option value="Batman Üniversitesi Teknoloji Geliştirme Bölgesi">Batman University Technology Development Zone</option>
+                    <option value="Bilişim Vadisi Teknoloji Geliştirme Bölgesi">Informatics Valley Technology Development Zone</option>
+                    <option value="Biruni Üniversitesi Teknoloji Geliştirme Bölgesi">Biruni University Technology Development Zone</option>
+                    <option value="Boğaziçi Üniversitesi Kandilli Teknoloji Geliştirme Bölgesi">Boğaziçi University Kandilli Technology Development Zone</option>
+                    <option value="Boğaziçi Üniversitesi Teknoloji Geliştirme Bölgesi">Boğaziçi University Technology Development Zone</option>
+                    <option value="Bolu Teknoloji Geliştirme Bölgesi">Bolu Technology Development Zone</option>
+                    <option value="Bozok Teknoloji Geliştirme Bölgesi">Bozok Technology Development Zone</option>
+                    <option value="Bursa Teknik Üniversitesi Teknoloji Geliştirme Bölgesi">Bursa Technical University Technology Development Zone</option>
+                    <option value="Celal Bayar Üniversitesi Teknoloji Geliştirme Bölgesi">Celal Bayar University Technology Development Zone</option>
+                    <option value="Cumhuriyet Teknoloji Geliştirme Bölgesi">Cumhuriyet Technology Development Zone</option>
+                    <option value="Çanakkale Teknoloji Geliştirme Bölgesi">Çanakkale Technology Development Zone</option>
+                    <option value="Çankırı Teknoloji Geliştirme Bölgesi">Çankırı Technology Development Zone</option>
+                    <option value="Çorum Teknoloji Geliştirme Bölgesi">Çorum Technology Development Zone</option>
+                    <option value="Çukurova Teknoloji Geliştirme Bölgesi">Çukurova Technology Development Zone</option>
+                    <option value="DENİZLİ OSB TEKNOLOJİ GELİŞTİRME BÖLGESİ">DENİZLİ OIZ TECHNOLOGY DEVELOPMENT ZONE</option>
+                    <option value="Dicle Üniversitesi Teknoloji Geliştirme Bölgesi">Dicle University Technology Development Zone</option>
+                    <option value="Dokuz Eylül Teknoloji Geliştirme Bölgesi">Dokuz Eylül Technology Development Zone</option>
+                    <option value="Dudullu OSB Boğaziçi Üniversitesi Teknoloji Geliştirme Bölgesi">Dudullu OIZ Boğaziçi University Technology Development Zone</option>
+                    <option value="Düzce Teknopark Teknoloji Geliştirme Bölgesi">Düzce Technopark Technology Development Zone</option>
+                    <option value="Ege Teknopark Teknoloji Geliştirme Bölgesi">Ege Technopark Technology Development Zone</option>
+                    <option value="Erciyes Üniversitesi Teknoloji Geliştirme Bölgesi">Erciyes University Technology Development Zone</option>
+                    <option value="Erzurum Teknoloji Geliştirme Bölgesi">Erzurum Technology Development Zone</option>
+                    <option value="Esenler Akıllı Şehir Odaklı İhtisas Teknoloji Geliştirme Bölgesi">Esenler Smart City Focused Specialization Technology Development Zone</option>
+                    <option value="Eskişehir Teknoloji Geliştirme Bölgesi">Eskişehir Technology Development Zone</option>
+                    <option value="Fırat Teknoloji Geliştirme Bölgesi">Fırat Technology Development Zone</option>
+                    <option value="Gazi Teknopark Teknoloji Geliştirme Bölgesi">Gazi Technopark Technology Development Zone</option>
+                    <option value="Gaziantep OSB Teknoloji Geliştirme Bölgesi">Gaziantep OIZ Technology Development Zone</option>
+                    <option value="Gaziantep Üniversitesi Teknoloji Geliştirme Bölgesi">Gaziantep University Technology Development Zone</option>
+                    <option value="Gebze Teknik Üniversitesi Teknoloji Geliştirme Bölgesi">Gebze Technical University Technology Development Zone</option>
+                    <option value="Giresun Teknoloji Geliştirme Bölgesi">Giresun Technology Development Zone</option>
+                    <option value="GOSB Teknopark Teknoloji Geliştirme Bölgesi">GOSB Technopark Technology Development Zone</option>
+                    <option value="Göller Bölgesi Teknoloji Geliştirme Bölgesi">Lakes Region Technology Development Zone</option>
+                    <option value="Hacettepe Üniversitesi Teknoloji Geliştirme Bölgesi">Hacettepe University Technology Development Zone</option>
+                    <option value="Harran Üniversitesi Teknoloji Geliştirme Bölgesi">Harran University Technology Development Zone</option>
+                    <option value="Hatay Teknoloji Geliştirme Bölgesi">Hatay Technology Development Zone</option>
+                    <option value="Iğdır Üniversitesi Teknoloji Geliştirme Bölgesi">Iğdır University Technology Development Zone</option>
+                    <option value="İskenderun Teknik Üniversitesi Teknoloji Geliştirme Bölgesi">İskenderun Technical University Technology Development Zone</option>
+                    <option value="İstanbul Medeniyet Üniversitesi Teknoloji Geliştirme Bölgesi">İstanbul Medeniyet University Technology Development Zone</option>
+                    <option value="İstanbul Sabahattin Zaim Üniversitesi Teknoloji Geliştirme Bölgesi">İstanbul Sabahattin Zaim University Technology Development Zone</option>
+                    <option value="İstanbul Teknik Üniversitesi Arı Teknokent Teknoloji Geliştirme Bölgesi">Istanbul Technical University Arı Teknokent Technology Development Zone</option>
+                    <option value="İstanbul Teknoloji Geliştirme Bölgesi">Istanbul Technology Development Zone</option>
+                    <option value="İstanbul Üniversitesi-Cerrahpaşa Teknoloji Geliştirme Bölgesi">Istanbul University-Cerrahpaşa Technology Development Zone</option>
+                    <option value="İTÜ Teknopark Teknoloji Geliştirme Bölgesi">İTÜ Technopark Technology Development Zone</option>
+                    <option value="İzmir Bilim ve Teknoloji Parkı Teknoloji Geliştirme Bölgesi">İzmir Science and Technology Park Technology Development Zone</option>
+                    <option value="İzmir Teknoloji Geliştirme Bölgesi">İzmir Technology Development Zone</option>
+                    <option value="Kadir Has Üniversitesi Silivri Teknoloji Geliştirme Bölgesi">Kadir Has University Silivri Technology Development Zone</option>
+                    <option value="Kahramanmaraş Teknoloji Geliştirme Bölgesi">Kahramanmaraş Technology Development Zone</option>
+                    <option value="Kapadokya Teknoloji Geliştirme Bölgesi">Kapadokya Technology Development Zone</option>
+                    <option value="Karabük Üniversitesi Teknoloji Geliştirme Bölgesi">Karabük University Technology Development Zone</option>
+                    <option value="Karaman Teknoloji Geliştirme Bölgesi">Karaman Technology Development Zone</option>
+                    <option value="Kastamonu Üniversitesi Teknoloji Geliştirme Bölgesi">Kastamonu University Technology Development Zone</option>
+                    <option value="Kırıkkale Üniversitesi Teknoloji Geliştirme Bölgesi">Kırıkkale University Technology Development Zone</option>
+                    <option value="Kırklareli Üniversitesi Teknoloji Geliştirme Bölgesi">Kırklareli University Technology Development Zone</option>
+                    <option value="Kocaeli Üniversitesi Teknoloji Geliştirme Bölgesi">Kocaeli University Technology Development Zone</option>
+                    <option value="Konya Teknoloji Geliştirme Bölgesi">Konya Technology Development Zone</option>
+                    <option value="Kuzey İzmir Teknoloji Geliştirme Bölgesi">North İzmir Technology Development Zone</option>
+                    <option value="Kütahya Dumlupınar Teknoloji Geliştirme Bölgesi">Kütahya Dumlupınar Technology Development Zone</option>
+                    <option value="Malatya Teknoloji Geliştirme Bölgesi">Malatya Technology Development Zone</option>
+                    <option value="Marmara Üniversitesi Teknoloji Geliştirme Bölgesi">Marmara University Technology Development Zone</option>
+                    <option value="Mehmet Akif Ersoy Üniversitesi MAKU-BAKA Teknoloji Geliştirme Bölgesi">Mehmet Akif Ersoy University MAKU-BAKA Technology Development Zone</option>
+                    <option value="Mersin Tarım ve Gıda İhtisas Teknoloji Geliştirme Bölgesi">Mersin Agriculture and Food Specialization Technology Development Zone</option>
+                    <option value="Mersin Teknoloji Geliştirme Bölgesi">Mersin Technology Development Zone</option>
+                    <option value="Muğla Sıtkı Koçman Üniversitesi Teknoloji Geliştirme Bölgesi">Muğla Sıtkı Koçman University Technology Development Zone</option>
+                    <option value="Namık Kemal Üniversitesi Teknoloji Geliştirme Bölgesi">Namık Kemal University Technology Development Zone</option>
+                    <option value="Niğde Ömer Halisdemir Üniversitesi Teknoloji Geliştirme Bölgesi">Niğde Ömer Halisdemir University Technology Development Zone</option>
+                    <option value="ODTÜ TEKNOKENT Teknoloji Geliştirme Bölgesi">METU TECHNOPOLIS Technology Development Zone</option>
+                    <option value="Osmaniye Teknoloji Geliştirme Bölgesi">Osmaniye Technology Development Zone</option>
+                    <option value="Ostim Ekopark Teknoloji Geliştirme Bölgesi">Ostim Ecopark Technology Development Zone</option>
+                    <option value="Pamukkale Üniversitesi Teknoloji Geliştirme Bölgesi">Pamukkale University Technology Development Zone</option>
+                    <option value="POLSAN Teknoloji Geliştirme Bölgesi">POLSAN Technology Development Zone</option>
+                    <option value="Recep Tayyip Erdoğan Üniversitesi ve Türk Alman Üniversitesi Teknoloji Geliştirme Bölgesi">Recep Tayyip Erdoğan University and Turkish-German University Technology Development Zone</option>
+                    <option value="Sağlık Bilimleri Üniversitesi Teknoloji Geliştirme Bölgesi Teknokenti">University of Health Sciences Technology Development Zone Technopolis</option>
+                    <option value="Sakarya Uygulamalı Bilimler Üniversitesi Teknoloji Geliştirme Bölgesi">Sakarya University of Applied Sciences Technology Development Zone</option>
+                    <option value="Sakarya Üniversitesi Teknoloji Geliştirme Bölgesi">Sakarya University Technology Development Zone</option>
+                    <option value="Samsun Teknoloji Geliştirme Bölgesi">Samsun Technology Development Zone</option>
+                    <option value="Selçuk Üniversitesi Teknoloji Geliştirme Bölgesi">Selçuk University Technology Development Zone</option>
+                    <option value="SİVAS BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ TEKNOPARK TEKNOLOJİ GELİŞTİRME BÖLGESİ">SİVAS UNIVERSITY OF SCIENCE AND TECHNOLOGY TECHNOPARK TECHNOLOGY DEVELOPMENT ZONE</option>
+                    <option value="TEKNOGÜ Teknoloji Geliştirme Bölgesi">TEKNOGÜ Technology Development Zone</option>
+                    <option value="TeknoHAB Teknoloji Geliştirme Bölgesi">TeknoHAB Technology Development Zone</option>
+                    <option value="TOBB Ekonomi ve Teknoloji Üniversitesi Teknoloji Geliştirme Bölgesi">TOBB University of Economics and Technology Technology Development Zone</option>
+                    <option value="Tokat Teknoloji Geliştirme Bölgesi">Tokat Technology Development Zone</option>
+                    <option value="Trabzon Teknoloji Geliştirme Bölgesi">Trabzon Technology Development Zone</option>
+                    <option value="Trakya Üniversitesi Teknoloji Geliştirme Bölgesi">Trakya University Technology Development Zone</option>
+                    <option value="Tübitak Marmara Araştırma Merkezi Teknopark Teknoloji Geliştirme Bölgesi">Tübitak Marmara Research Center Technopark Technology Development Zone</option>
+                    <option value="Ulutek Teknoloji Geliştirme Bölgesi">Ulutek Technology Development Zone</option>
+                    <option value="Yalova Teknoloji Geliştirme Bölgesi">Yalova Technology Development Zone</option>
+                    <option value="Yıldız Teknik Üniversitesi Teknoloji Geliştirme Bölgesi">Yıldız Technical University Technology Development Zone</option>
+                    <option value="Yüzüncü Yıl Üniversitesi Teknoloji Geliştirme Bölgesi">Yüzüncü Yıl University Technology Development Zone</option>
+                    <option value="Zonguldak Teknoloji Geliştirme Bölgesi">Zonguldak Technology Development Zone</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="trade_registry">6. Trade registry number <span class="required">*</span></label>
+                <input type="text" id="trade_registry" name="trade_registry" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="website">7. Website URL <span class="required">*</span></label>
+                <input type="url" id="website" name="website" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="linkedin">8. Start-Up Linkedin Profile URL </label>
+                <input type="url" id="linkedin" name="linkedin" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label>9. Start-Up logo (please prefer PNG format files and use your short start-up name to name the file) <span class="required">*</span></label>
+                <div class="upload-btn-wrapper">
+                    <button type="button" class="btn-upload">Upload File</button>
+                    <input type="file" name="logo_file" required/>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="oneliner">10. Describe your Start-Up in a single sentence of just 8-10 words <span class="required">*</span></label>
+                <input type="text" id="oneliner" name="oneliner" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="employees">11. Total number of employees <span class="required">*</span><span class="instruction">Including founders</span></label>
+                <input type="number" id="employees" name="employees" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="supports">12. List the relevant support, incentives, and awards your Start-Up has received from incubation centers/accelerators/startup centers/public institutions. </label>
+                <textarea id="supports" name="supports" class="form-control"></textarea>
+            </div>
+
+             <div class="form-group">
+                <label>13. Have you generated revenue in the last 3 years?</label><br>
+                <label><input type="radio" name="ciro_var_mi" value="Yes" onclick="toggleCiro(true)"> Yes</label><br>
+                <label><input type="radio" name="ciro_var_mi" value="No" onclick="toggleCiro(false)"> No</label>
+            </div>
+
+            <div id="ciro_input" style="display: none; margin-top:10px;">
+                <label for="ciro_miktar">Enter the revenue amount:</label><br>
+                <input type="number" id="ciro_miktar" name="ciro_miktar" placeholder="Example: 1500000"><br><br>
+                <label for="para_birimi">Select the currency:</label><br>
+                <select id="para_birimi" name="para_birimi"><option value="TRY">TRY (₺)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option></select>
+            </div>
+            <br>
+  
+            <div class="form-group">
+                <label for="investments">14. List the investments your Start-Up has received.</label>
+                <textarea id="investments" name="investments" class="form-control"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="revenue_model">15. Detail your financial projections for the next 3-5 years. </label>
+                <textarea id="revenue_model" name="revenue_model" class="form-control"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="product_name">16. Product name <span class="required">*</span></label>
+                <input type="text" id="product_name" name="product_name" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label>17. Please specify the stage of the product. <span class="required">*</span></label>
+                <p>Please select the stage of your startup.</p>
+                <label><input type="radio" name="asama" value="MVP Ready (Prototype/Software Ready)"> MVP Ready (Prototype/Software Ready)</label><br>
+                <label><input type="radio" name="asama" value="Post-MVP (Product Ready, Sales Stage)"> Post-MVP (Product Ready, Sales Stage)</label><br>
+                <label><input type="radio" name="asama" value="Product Ready, Sales Made"> Product Ready, Sales Made</label><br>
+                <label><input type="radio" name="asama" value="Sales Made, Exports Exist"> Sales Made, Exports Exist</label>
+            </div>
+
+            <div class="form-group">
+                <label for="launch_date">18. Your product's launch date (or expected) </label>
+                <input type="date" id="launch_date" name="launch_date" class="form-control">
+            </div>
+            
+            <div class="form-group">
+                <label for="innovative_aspects">19. Describe your product with details on its innovative aspects, distinguishing features, and competitive advantages compared to similar products. <span class="required">*</span></label>
+                <textarea id="innovative_aspects" name="innovative_aspects" class="form-control" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="usage_areas">20. Specify the usage areas of the product <span class="required">*</span></label>
+                <input type="text" id="usage_areas" name="usage_areas" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="target_market">21. Who is your target market or customer? <span class="required">*</span></label>
+                <textarea id="target_market" name="target_market" class="form-control" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>22. Specify the product category. <span class="required">*</span></label>
+                <div>
+                    <label><input type="checkbox" name="tech_vertical[]" value="Sustainability in Tourism/Green Transformation"> Sustainability in Tourism/Green Transformation (Carbon footprint measurement, green destination tracking, etc.)</label><br>
+                    <label><input type="checkbox" name="tech_vertical[]" value="Digital Transformation in Tourism / Smart Tourism"> Digital Transformation in Tourism / Smart Tourism (Artificial Intelligence (AI), Big Data & Analytics, Augmented Reality (AR), Virtual Reality (VR), Mobile Applications, Blockchain, IoT (Internet of Things), Smart Destination Management, Digital Payment Systems, robotic automation, etc.)</label><br>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="past_events">23. Which international fairs and start-up events have you participated in? </label>
+                <textarea id="past_events" name="past_events" class="form-control"></textarea>
+            </div>
+
+            <div id="participantsContainer"></div>
+            
+            <button type="button" id="addParticipantBtn" class="add-participant-button">+ Add New Participant</button>
+           
+            <div class="form-group"> 
+                <label for="team_competences">24. Describe your team members and their competencies. <span class="required">*</span></label>
+                <textarea id="team_competences" name="team_competences" class="form-control" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="additional_info">25. Additional Information</label>
+                <textarea id="additional_info" name="additional_info" class="form-control"></textarea>
+            </div>
+            
+            <p class="form-note"><span class="note-asterisk">*</span>Required fields.</p>
+
+            <button type="submit" class="submit-button">Submit Application</button>
+
+        </form>
+    </main>
+
+    <footer>
+        <p>Copyright © 2025</p>
+    </footer>
+    <br>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Ciro Toggle Function
+        window.toggleCiro = function(show) { document.getElementById('ciro_input').style.display = show ? 'block' : 'none'; }
+
+        // Teknopark visibility
+        document.querySelectorAll('input[name="teknopark_var_mi"]').forEach(radio => {
+            radio.addEventListener('change', () => {
+                const teknoparkDiv = document.getElementById('teknopark_div');
+                const teknoparkSelect = document.getElementById('teknopark');
+                if (radio.value === 'Yes' && radio.checked) {
+                    teknoparkDiv.style.display = 'block';
+                    teknoparkSelect.required = true;
+                } else {
+                    teknoparkDiv.style.display = 'none';
+                    teknoparkSelect.required = false;
+                    teknoparkSelect.value = "";
+                }
+            });
+        });
+
+        const addBtn = document.getElementById('addParticipantBtn');
+        const participantsContainer = document.getElementById('participantsContainer');
+        
+        function renumberParticipants() {
+            participantsContainer.querySelectorAll('.participant-block').forEach((block, index) => {
+                const title = block.querySelector('.form-section-title');
+                if (title) title.textContent = `${index + 1}. PARTICIPANT INFORMATION`;
+            });
+        }
+
+        function addParticipant() {
+            const count = participantsContainer.querySelectorAll('.participant-block').length + 1;
+            const div = document.createElement('div');
+            div.classList.add('participant-block');
+            div.innerHTML = `
+                <button type="button" class="remove-participant-btn">Remove This Participant</button>
+                <h2 class="form-section-title">${count}. PARTICIPANT INFORMATION</h2>
+                <div class="form-group"><label for="p_name_${count}">Participant's full name <span class="required">*</span></label><input type="text" id="p_name_${count}" name="p_name[]" class="form-control" required></div>
+                <div class="form-group"><label for="p_position_${count}">Position within the Start-Up <span class="required">*</span></label><input type="text" id="p_position_${count}" name="p_position[]" class="form-control" required></div>
+                <div class="form-group"><label for="p_email_${count}">Email address <span class="required">*</span></label><input type="email" id="p_email_${count}" name="p_email[]" class="form-control" required></div>
+                <div class="form-group"><label for="p_phone_${count}">Phone Number <span class="required">*</span></label><input type="tel" id="p_phone_${count}" name="p_phone[]" class="form-control" required></div>
+                <div class="form-group"><label for="p_dob_${count}">Date of birth <span class="required">*</span></label><input type="date" id="p_dob_${count}" name="p_dob[]" class="form-control" required data-placeholder="DD.MM.YYYY"></div>
+                <div class="form-group"><label for="p_id_${count}">National ID Number <span class="required">*</span></label><input type="text" id="p_id_${count}" name="p_id[]" class="form-control" required></div>
+                <div class="form-group"><label for="p_education_${count}">Educational background <span class="required">*</span><span class="instruction">University, department/program, graduation year.</span></label><textarea id="p_education_${count}" name="p_education[]" class="form-control" required></textarea></div>
+                <div class="form-group"><label for="p_linkedin_${count}">Personal LinkedIn profile URL</label><input type="url" id="p_linkedin_${count}" name="p_linkedin[]" class="form-control"></div>
+            `;
+            participantsContainer.appendChild(div);
+        }
+        addBtn.addEventListener('click', addParticipant);
+
+        participantsContainer.addEventListener('click', function(e) {
+            if (e.target.classList.contains('remove-participant-btn')) {
+                e.target.closest('.participant-block').remove();
+                renumberParticipants();
+            }
+        });
+
+        addParticipant();
+    });
+</script>
+
+</body>
+</html>
